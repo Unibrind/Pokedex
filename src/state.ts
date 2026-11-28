@@ -21,7 +21,7 @@ export function initState(): State {
     return {
         readline: rl,
         commands: commands,
-        pokeAPI: new PokeAPI(),
+        pokeAPI: new PokeAPI(300_000),
         nextLocationsURL: null,
         prevLocationsURL: null,
     };

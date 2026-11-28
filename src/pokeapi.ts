@@ -1,12 +1,33 @@
+import { Cache } from "./pokecache.js";
+
 export class PokeAPI {
   private static readonly baseURL = "https://pokeapi.co/api/v2/location-area";
+  #interval: number;
+  #cache: Cache;
+
+  constructor(cacheInterval: number) {
+    this.#interval = cacheInterval;
+    this.#cache = new Cache(this.#interval);
+}
 
   async fetchLocations(pageURL?: string): Promise<ShallowLocations> {
-    const response = await fetch(pageURL??PokeAPI.baseURL);
+    const url = pageURL ?? PokeAPI.baseURL;
+    const cached = this.#cache.get<ShallowLocations>(url);
+    if (cached !== undefined){
+      //console.log("Cache hit:", url);
+      return cached;
+    }
+
+    //console.log("Network request:", url);
+    const response = await fetch(url);
     if (!response.ok) {
         throw new Error(`HTTP error: ${response.status}`);
     }
-    return response.json();
+
+    const data: ShallowLocations = await response.json();
+    this.#cache.add(url, data);
+
+    return data;
   }
 
   async fetchLocation(locationName: string): Promise<Location> {
@@ -15,6 +36,10 @@ export class PokeAPI {
         throw new Error(`HTTP error: ${response.status}`);
     }
     return response.json();
+  }
+
+  closeCache() {
+    this.#cache.stopReapLoop()
   }
 }
 

@@ -1,12 +1,18 @@
 
-import { describe, expect, test, vi, afterEach } from "vitest";
+import { describe, expect, test, vi, afterEach, beforeEach } from "vitest";
 import { PokeAPI } from "./pokeapi.js";
 
 describe("PokeAPI", () => {
-  const api = new PokeAPI();
+  let api: PokeAPI;
+
+  beforeEach(() => {
+    api = new PokeAPI(300_000);
+  });
 
   afterEach(() => {
+    api.closeCache();
     vi.restoreAllMocks();
+    vi.unstubAllGlobals();
   });
 
   test("fetchLocations should return location areas", async () => {
