@@ -3,6 +3,7 @@ import { commandHelp } from "./command_help.js";
 import type { CLICommand } from "./command.js";
 import { map, mapb } from "./command_map.js";
 import { explore } from "./command_explore.js";
+import { catchPokemon } from "./command_catch.js";
 
 
 export function getCommands(): Record<string, CLICommand> {
@@ -31,6 +32,11 @@ export function getCommands(): Record<string, CLICommand> {
       name: "explore",
       description: "Explore a location area",
       callback: explore,
-    }
+    },
+    catch: {
+      name: "catch",
+      description: "Catch a Pokemon",
+      callback: catchPokemon,
+    },
   };
 }

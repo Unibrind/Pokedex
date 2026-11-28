@@ -2,6 +2,7 @@ import { Cache } from "./pokecache.js";
 
 export class PokeAPI {
   private static readonly baseURL = "https://pokeapi.co/api/v2/location-area";
+  private static readonly pokemonURL = "https://pokeapi.co/api/v2/pokemon";
   #interval: number;
   #cache: Cache;
 
@@ -48,6 +49,27 @@ export class PokeAPI {
     return data;
   }
 
+
+  async fetchPokemon(pokemonName: string): Promise<Pokemon> {
+    const url = `${PokeAPI.pokemonURL}/${pokemonName}`;
+
+    const cached = this.#cache.get<Pokemon>(url);
+    if (cached !== undefined) {
+      return cached;
+    }
+
+    const response = await fetch(url);
+    if (!response.ok) {
+      throw new Error(`HTTP error: ${response.status}`);
+    }
+
+    const data: Pokemon = await response.json();
+    this.#cache.add(url, data);
+
+    return data;
+}
+
+
   closeCache() {
     this.#cache.stopReapLoop()
   }
@@ -72,4 +94,10 @@ export type Location = {
       url: string;
     };
   }[];
+};
+
+export type Pokemon = {
+  id: number;
+  name: string;
+  base_experience: number;
 };
