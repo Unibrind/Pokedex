@@ -2,6 +2,7 @@ import { commandExit } from "./command_exit.js";
 import { commandHelp } from "./command_help.js";
 import type { CLICommand } from "./command.js";
 import { map, mapb } from "./command_map.js";
+import { explore } from "./command_explore.js";
 
 
 export function getCommands(): Record<string, CLICommand> {
@@ -26,5 +27,10 @@ export function getCommands(): Record<string, CLICommand> {
       description: "Displays the previous 20 location areas",
       callback: mapb,
     },
+    explore: {
+      name: "explore",
+      description: "Explore a location area",
+      callback: explore,
+    }
   };
 }

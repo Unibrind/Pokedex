@@ -22,9 +22,10 @@ export function startREPL(state: State) {
         }
         
         const command = state.commands[cleanedInput[0]];
+        const args = cleanedInput.slice(1);
         try {
             if (command != undefined){
-                await command.callback(state);
+                await command.callback(state, ...args);
             }
             else {
                 console.log("Unknown command");
