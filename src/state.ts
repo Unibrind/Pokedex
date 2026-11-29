@@ -14,6 +14,7 @@ export type State = {
 }
 export function initState(): State {
     const commands  = getCommands();
+    
     const rl = createInterface({
         input: process.stdin,
         output: process.stdout,

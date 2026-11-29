@@ -12,7 +12,20 @@ describe("catchPokemon", () => {
   const pikachu: Pokemon = {
     id: 25,
     name: "pikachu",
+    height: 4,
+    weight: 60,
     base_experience: 112,
+    stats: [
+      { base_stat: 35, stat: { name: "hp" } },
+      { base_stat: 55, stat: { name: "attack" } },
+      { base_stat: 40, stat: { name: "defense" } },
+      { base_stat: 50, stat: { name: "special-attack" } },
+      { base_stat: 50, stat: { name: "special-defense" } },
+      { base_stat: 90, stat: { name: "speed" } },
+    ],
+    types: [
+      { type: { name: "electric" } },
+    ],
   };
 
   function createMockState(): State {

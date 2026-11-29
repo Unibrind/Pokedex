@@ -4,6 +4,7 @@ import type { CLICommand } from "./command.js";
 import { map, mapb } from "./command_map.js";
 import { explore } from "./command_explore.js";
 import { catchPokemon } from "./command_catch.js";
+import { inspect } from "./command_inspect.js"
 
 
 export function getCommands(): Record<string, CLICommand> {
@@ -38,5 +39,10 @@ export function getCommands(): Record<string, CLICommand> {
       description: "Catch a Pokemon",
       callback: catchPokemon,
     },
+    inspect: {
+      name: "inspect",
+      description: "Inspect a caught Pokemon",
+      callback: inspect,
+    }
   };
 }
