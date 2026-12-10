@@ -1,0 +1,1 @@
+[![Boot.dev First Personal Project certificate](https://api.boot.dev/v1/static/certificate/a7ddd09c-7b7d-4360-a93b-81219e663c6e)](https://www.boot.dev/certificates/a7ddd09c-7b7d-4360-a93b-81219e663c6e)
